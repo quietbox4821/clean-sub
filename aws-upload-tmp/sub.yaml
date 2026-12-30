@@ -1,0 +1,91 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver: [223.5.5.5, 119.29.29.29]
+  fallback: [https://dns.google/dns-query]
+proxies:
+  - name: "🇺🇸俄亥俄1-VLESS"
+    type: vless
+    server: 52.15.114.249
+    port: 443
+    uuid: 606276b5-58f9-4922-9de7-2d8f46c2eccd
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.apple.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: lbHKg_p_hjc1x4bzK8Zu2h111s2dmm8OpYRmhTff7Cw
+      short-id: "4438fc77"
+  - name: "🇺🇸俄亥俄1-HY2"
+    type: hysteria2
+    server: 52.15.114.249
+    port: 443
+    password: "7U8yrSV8OwCt5k2NcmYGqH4P"
+    sni: www.apple.com
+    skip-cert-verify: true
+    alpn: [h3]
+  - name: "🇺🇸俄亥俄2-VLESS"
+    type: vless
+    server: 3.128.121.12
+    port: 443
+    uuid: ddefea2c-f05f-43f7-bf73-58df229c923b
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.apple.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: mI7F1v_erQixkRIZUVZ65APqesdFDf7ThWuhc2n8tz0
+      short-id: "9f830f38"
+  - name: "🇺🇸俄亥俄2-HY2"
+    type: hysteria2
+    server: 3.128.121.12
+    port: 443
+    password: "vuqbZ29wiRst1g6j1luetAMY"
+    sni: www.apple.com
+    skip-cert-verify: true
+    alpn: [h3]
+  - name: "🇺🇸俄亥俄3-VLESS"
+    type: vless
+    server: 3.133.37.32
+    port: 443
+    uuid: b7c2ec70-6267-4783-9dde-31ad49f33cbf
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.apple.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: UUeBXDfhLOv6_o9fnbbODgJEtf9aLbddC2XLXLk6tAQ
+      short-id: "e4bfb4de"
+  - name: "🇺🇸俄亥俄3-HY2"
+    type: hysteria2
+    server: 3.133.37.32
+    port: 443
+    password: "MNvh2zdn4Xi09G1oVGQxJzdN"
+    sni: www.apple.com
+    skip-cert-verify: true
+    alpn: [h3]
+proxy-groups:
+  - name: 🚀节点选择
+    type: select
+    proxies: [♻️自动测速, 🇺🇸俄亥俄1-VLESS, 🇺🇸俄亥俄1-HY2, 🇺🇸俄亥俄2-VLESS, 🇺🇸俄亥俄2-HY2, 🇺🇸俄亥俄3-VLESS, 🇺🇸俄亥俄3-HY2, DIRECT]
+  - name: ♻️自动测速
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies: [🇺🇸俄亥俄1-VLESS, 🇺🇸俄亥俄1-HY2, 🇺🇸俄亥俄2-VLESS, 🇺🇸俄亥俄2-HY2, 🇺🇸俄亥俄3-VLESS, 🇺🇸俄亥俄3-HY2]
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,🚀节点选择
